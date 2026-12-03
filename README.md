@@ -6,7 +6,9 @@ The bundled Spotify player for [Wink](https://github.com/myneid/wink), published
 
 Install [Wink](https://github.com/myneid/wink/releases/latest), then choose **Apps → Spotify → Connect with Spotify**. Spotify opens in your browser for consent. Choose **Play in Wink** to use Spotify’s Web Playback SDK without a separate Spotify app. Premium is required. Existing users must disconnect and reconnect once to grant streaming permission. This is experimental: SDK/iframe initialization passes, but audible account playback remains unverified.
 
-Wink includes this plugin already. **Do not install this repository over the bundled copy:** Wink rejects duplicate IDs, and the native `spotify` capability is deliberately restricted to the trusted bundled package. Publishing this source does not grant arbitrary GitHub plugins access to that bridge. Generic web plugins can be installed from GitHub; this privileged example ships with Wink.
+On Wink 0.9.7 or later, choose **Apps → Manage Apps… → Check for updates**, then **Update** beside Spotify. Reopen Spotify after the update. Wink verifies the official publisher signature and keeps its bundled fallback. Earlier hosts require a Wink update first. Do not use the generic GitHub installer for Spotify.
+
+To publish: bump manifest.json, run `swift sign-release.swift` on the publisher Mac, and attach the resulting `spotify.cms` to the latest stable GitHub release. The updater reads only the signed payload, never unsigned files from the repository.
 
 ## Features
 
