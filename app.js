@@ -5,7 +5,7 @@ let artist = null, album = null, history = [], loadGeneration = 0;
 let playback = null, view = 'search', offset = 0, artwork = '', busy = false, connected = false;
 const request = (verb, path, query = {}, body) => api.request(verb, path, query, body);
 const report = error => { $('status').textContent = error?.message || String(error); };
-async function run(action) { try { $('status').textContent = ''; await action(); } catch (error) { report(error); } }
+async function run(action, clearStatus = true) { try { if (clearStatus) $('status').textContent = ''; await action(); } catch (error) { report(error); } }
 function session(value) { connected = value; $('setup').hidden = value; $('app').hidden = !value; $('disconnect').hidden = !value; $('connection').textContent = value ? 'Connected' : 'Disconnected'; }
 const time = ms => `${Math.floor((ms || 0) / 60000)}:${String(Math.floor((ms || 0) / 1000) % 60).padStart(2, '0')}`;
 function deviceQuery() { const id = $('devices').value; if (!id) throw new Error('Wink player is connecting. If audio is blocked, click Play in Wink.'); return {device_id: id}; }
@@ -148,7 +148,7 @@ document.addEventListener('keydown', event => {
   if (actions[event.key]) { event.preventDefault(); $(actions[event.key]).click(); }
   if (event.key === '/') { event.preventDefault(); $('query').focus(); }
 });
-setInterval(() => { if (connected && !document.hidden) run(refresh); }, 10000);
+setInterval(() => { if (connected && !document.hidden) run(refresh, false); }, 10000);
 run(async () => { const info = await blink.host.info(); if (!info.capabilities.includes('spotify')) throw new Error('This host does not provide the Spotify capability. Use the bundled Wink plugin.'); session((await api.status()).connected); if (connected) { await devices(); await startLocalPlayer(); await refresh(); } });
 
 function loadStreamingSDK() {
@@ -193,7 +193,7 @@ async function startLocalPlayer() {
   });
   player.addListener('not_ready', () => { localDevice = null; $('stream-status').textContent = 'Wink player offline — reopen this tab to reconnect'; });
   player.addListener('autoplay_failed', () => { $('stream-status').textContent = 'Click Play in Wink again to enable audio'; });
-  player.addListener('player_state_changed', () => { if (connected) run(refresh); });
+  player.addListener('player_state_changed', () => { if (connected) run(refresh, false); });
   const ok = await player.connect();
   if (!ok && player === thisPlayer) { player.disconnect(); player = null; throw new Error('Spotify could not connect the built-in player. Reconnect Spotify and check Premium eligibility.'); }
 }
