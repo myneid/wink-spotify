@@ -35,3 +35,5 @@ The built-in Wink playback device connects and is selected automatically when Sp
 ### Album-first listening
 
 Search defaults to **Artists**. Search an artist, choose **Albums →**, then **Tracks →** to open an album. **Play album** plays the full album; playing a track inside an album starts there and continues in album order (subject to your shuffle/repeat settings). Use **← Back** to return. Albums, singles/EPs, compilations and guest appearances have separate filters; **Load more** continues paginated results. Requires a Wink host with the artist-albums and album-tracks bridge endpoints (not present in 0.8.1).
+
+Open **Liked songs** or a playlist and choose **Shuffle all** to shuffle the full collection on your selected device. Bundled in Wink 0.9.6.
